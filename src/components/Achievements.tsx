@@ -5,22 +5,22 @@ import { gsap } from "../lib/gsap"
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion"
 import { useLocale } from "../i18n/locale"
 
-const regionScale = ["text-3xl sm:text-5xl", "text-xl sm:text-2xl", "text-2xl sm:text-4xl", "text-lg sm:text-3xl"]
+const regionScale = ["text-2xl sm:text-3xl", "text-lg sm:text-xl", "text-xl sm:text-2xl", "text-lg sm:text-xl"]
 
 export function Achievements() {
   const { dict } = useLocale()
 
   return (
-    <section className="bg-ink px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+    <section className="scroll-mt-24 px-5 py-12 sm:px-8 md:py-16 lg:px-12">
       <div className="mx-auto max-w-[1180px]">
         <Reveal>
-          <h2 className="text-3xl font-semibold text-paper sm:text-5xl">{dict.achievements.title}</h2>
+          <h2 className="section-title text-paper">{dict.achievements.title}</h2>
           <p className="mt-4 max-w-2xl leading-8 text-muted">{dict.achievements.lead}</p>
         </Reveal>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {dict.achievements.stats.map((stat) => (
             <div key={stat.label}>
-              <p className="wordmark text-6xl text-paper sm:text-7xl">
+              <p className="wordmark text-4xl text-paper sm:text-5xl">
                 <CountUp value={stat.value} />
                 <span className="text-amber">+</span>
               </p>

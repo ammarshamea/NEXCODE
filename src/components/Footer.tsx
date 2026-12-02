@@ -1,4 +1,6 @@
 import { BrandLockup } from "./Brand"
+import { LogoMark } from "./LogoMark"
+import { SocialLinks } from "./SocialLinks"
 import { site } from "../config/site"
 import { useLocale } from "../i18n/locale"
 
@@ -6,14 +8,8 @@ export function Footer() {
   const { dict, locale } = useLocale()
 
   return (
-    <footer className="relative overflow-hidden border-t border-paper/10 px-4 py-14 sm:px-6 lg:px-8">
-      <img
-        src="/logo.svg"
-        alt=""
-        width={280}
-        height={280}
-        className="pointer-events-none absolute -bottom-16 end-0 w-56 opacity-[0.08] sm:w-72"
-      />
+    <footer className="relative overflow-hidden border-t border-paper/10 px-4 py-10 sm:px-6 lg:px-8">
+      <LogoMark motion="still" className="pointer-events-none absolute -bottom-24 end-0 h-auto w-56 opacity-[0.08] sm:w-72" />
       <div className="relative mx-auto grid max-w-[1180px] gap-10 md:grid-cols-[1.3fr_0.7fr_0.8fr]">
         <div>
           <BrandLockup />
@@ -44,13 +40,9 @@ export function Footer() {
                 <span dir="ltr">{site.phoneDisplay}</span>
               </a>
             </li>
-            <li>
-              <a className="text-muted hover:text-paper" href={site.whatsapp} target="_blank" rel="noreferrer">
-                {dict.contact.whatsapp}
-              </a>
-            </li>
             <li className="text-muted">{site.location[locale]}</li>
           </ul>
+          <SocialLinks className="mt-5" />
         </div>
       </div>
       <p className="relative mx-auto mt-12 max-w-[1180px] text-sm text-muted">{dict.footer.rights}</p>

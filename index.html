@@ -9,6 +9,14 @@
       content="NEXCODE شركة هندسة برمجيات تبني أنظمة ERP وتطبيقات الويب والموبايل وحلول الذكاء الاصطناعي والأمن السيبراني والتحول الرقمي للمؤسسات."
     />
     <meta name="theme-color" content="#121019" />
+    <script>
+      try {
+        var stored = localStorage.getItem("nexcode-theme")
+        var theme = stored === "light" || stored === "dark" ? stored : "dark"
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      } catch (e) {}
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="NEXCODE | هندسة البرمجيات والأنظمة المؤسسية" />
     <meta

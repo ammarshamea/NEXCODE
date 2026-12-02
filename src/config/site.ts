@@ -7,6 +7,8 @@ export const site = {
   phone: "+963959821743",
   phoneDisplay: "+963 959 821 743",
   whatsapp: "https://wa.me/963959821743",
+  facebook: "https://www.facebook.com/nexcode",
+  instagram: "https://www.instagram.com/nexcode",
   location: {
     ar: "دمشق، سوريا",
     en: "Damascus, Syria",

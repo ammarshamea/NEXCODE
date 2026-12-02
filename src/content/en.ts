@@ -11,6 +11,8 @@ export const en: Dictionary = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   language: "التبديل إلى العربية",
+  themeToLight: "Light mode",
+  themeToDark: "Dark mode",
   ctaStart: "Start a project",
   ctaExplore: "Explore our solutions",
   nav: [
@@ -28,19 +30,21 @@ export const en: Dictionary = {
       "At NEXCODE, we design and build integrated software that joins precise engineering with current technology, so companies and institutions can run systems that are secure, intelligent, and ready to grow.",
   },
   about: {
-    title: "More than software development. We build the future of your business.",
-    lead: "NEXCODE specializes in software solutions and digital systems for institutions, combining a close reading of market needs with engineering experience to build stable, scalable products.",
-    body: "We automate operations, raise efficiency, connect systems, and develop the digital foundation of companies and institutions.",
+    title: "About",
+    lead: "More than software development. We build the future of your business.",
+    body: "NEXCODE specializes in software solutions and digital systems for institutions, combining a close reading of market needs with engineering experience to build stable, scalable products. We automate operations, raise efficiency, connect systems, and develop the digital foundation of companies and institutions.",
     visionTitle: "Vision",
     vision:
       "To be the trusted technology partner for institutions seeking a solid digital foundation and a sustainable technical transformation.",
     missionTitle: "Mission",
     mission:
       "To deliver custom, secure software, and stay with clients from the first analysis through operation and ongoing support.",
+    imageAlt: "Programming code on a computer screen",
   },
   services: {
     title: "Services",
-    lead: "Choose a service to read its scope. Each path stands alone, and connects when the system needs it.",
+    lead: "Eight paths that cover how an institution runs, from the core system through security.",
+    hint: "Point at a path name, or press it, and its scope appears below.",
     items: [
       {
         id: "erp",
@@ -94,8 +98,8 @@ export const en: Dictionary = {
   },
   projects: {
     title: "Selected work",
-    lead: "Four systems from the company's work. The drawings are illustrative of the product, not real screenshots.",
-    mockLabel: "Illustrative mockup",
+    lead: "Four systems from the company's work. The photos are illustrative programming images, not screenshots of the systems.",
+    mockLabel: "Illustrative photo",
     items: [
       {
         id: "pos",
@@ -220,5 +224,5 @@ export const en: Dictionary = {
     contact: "Contact",
     rights: "© 2026 NEXCODE. All Rights Reserved.",
   },
-  intro: { tagline: "Engineering What Comes Next.", enter: "Enter" },
+  intro: { tagline: "Engineering What Comes Next." },
 }

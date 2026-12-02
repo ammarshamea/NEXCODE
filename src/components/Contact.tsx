@@ -1,5 +1,6 @@
 import { FormEvent, useId, useState } from "react"
 import { Magnetic } from "./Magnetic"
+import { SocialLinks } from "./SocialLinks"
 import { site } from "../config/site"
 import { useLocale } from "../i18n/locale"
 
@@ -91,33 +92,36 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+    <section id="contact" className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-16 lg:px-8">
       <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <h2 className="text-3xl font-semibold leading-tight text-paper sm:text-5xl">{copy.title}</h2>
+          <h2 className="section-title text-paper">{copy.title}</h2>
           <p className="mt-5 max-w-xl text-base leading-8 text-muted">{copy.body}</p>
-          <div className="mt-8">
+          <div className="mt-8 rounded-2xl bg-surface p-5 ring-1 ring-paper/10 sm:p-6">
             <h3 className="text-lg text-paper">{copy.direct}</h3>
-            <ul className="mt-4 space-y-3 text-base">
-              <li>
-                <a className="text-paper underline decoration-amber/70 underline-offset-4" href={`mailto:${site.email}`}>
-                  {copy.email}: {site.email}
-                </a>
-              </li>
-              <li>
-                <a className="text-paper underline decoration-amber/70 underline-offset-4" href={`tel:${site.phone}`}>
-                  {copy.phone}: <span dir="ltr">{site.phoneDisplay}</span>
-                </a>
-              </li>
-              <li>
-                <a className="text-paper underline decoration-amber/70 underline-offset-4" href={site.whatsapp} target="_blank" rel="noreferrer">
-                  {copy.whatsapp}
-                </a>
-              </li>
-              <li className="text-muted">
-                {copy.location}: {site.location[locale]}
-              </li>
-            </ul>
+            <dl className="mt-4 divide-y divide-paper/10">
+              <div className="py-3">
+                <dt className="text-sm text-muted">{copy.email}</dt>
+                <dd className="mt-1">
+                  <a className="break-all text-paper hover:text-amber" href={`mailto:${site.email}`}>
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="py-3">
+                <dt className="text-sm text-muted">{copy.phone}</dt>
+                <dd className="mt-1">
+                  <a className="text-paper hover:text-amber" href={`tel:${site.phone}`}>
+                    <span dir="ltr">{site.phoneDisplay}</span>
+                  </a>
+                </dd>
+              </div>
+              <div className="py-3">
+                <dt className="text-sm text-muted">{copy.location}</dt>
+                <dd className="mt-1 text-paper">{site.location[locale]}</dd>
+              </div>
+            </dl>
+            <SocialLinks className="mt-5" />
           </div>
         </div>
         <form className="rounded-[1.6rem] bg-surface p-5 ring-1 ring-paper/10 sm:p-7" onSubmit={onSubmit} noValidate>

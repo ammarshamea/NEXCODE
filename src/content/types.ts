@@ -39,6 +39,8 @@ export type Dictionary = {
   menuOpen: string
   menuClose: string
   language: string
+  themeToLight: string
+  themeToDark: string
   ctaStart: string
   ctaExplore: string
   nav: NavItem[]
@@ -51,8 +53,9 @@ export type Dictionary = {
     vision: string
     missionTitle: string
     mission: string
+    imageAlt: string
   }
-  services: { title: string; lead: string; items: ServiceItem[] }
+  services: { title: string; lead: string; hint: string; items: ServiceItem[] }
   projects: { title: string; lead: string; mockLabel: string; items: ProjectItem[] }
   achievements: { title: string; lead: string; stats: StatItem[]; regions: string[] }
   method: { title: string; lead: string; steps: StepItem[] }
@@ -86,5 +89,5 @@ export type Dictionary = {
     }
   }
   footer: { blurb: string; navigate: string; contact: string; rights: string }
-  intro: { tagline: string; enter: string }
+  intro: { tagline: string }
 }

@@ -5,18 +5,16 @@ export function Why() {
   const { dict } = useLocale()
 
   return (
-    <section className="px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+    <section className="px-4 py-12 sm:px-6 md:py-16 lg:px-8">
       <div className="mx-auto max-w-[1180px]">
-        <h2 className="text-3xl font-semibold text-paper sm:text-5xl">{dict.why.title}</h2>
-        <div className="mt-12 divide-y divide-paper/10 border-y border-paper/10">
+        <h2 className="section-title text-paper">{dict.why.title}</h2>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {dict.why.items.map((item, index) => (
             <Reveal key={item.title}>
-              <article className={`grid gap-4 py-8 md:grid-cols-[8rem_1fr] md:py-12 ${index % 2 ? "md:ps-[8%]" : "md:pe-[6%]"}`}>
-                <p className="wordmark text-5xl text-amber/80 sm:text-6xl">{String(index + 1).padStart(2, "0")}</p>
-                <div>
-                  <h3 className="text-3xl text-paper sm:text-5xl">{item.title}</h3>
-                  <p className="mt-3 max-w-2xl text-base leading-8 text-muted">{item.summary}</p>
-                </div>
+              <article className="h-full rounded-2xl bg-surface p-6 ring-1 ring-paper/10 sm:p-8">
+                <p className="wordmark text-sm text-amber">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-4 text-balance text-xl text-paper sm:text-2xl">{item.title}</h3>
+                <p className="mt-3 text-base leading-8 text-muted">{item.summary}</p>
               </article>
             </Reveal>
           ))}

@@ -1,4 +1,4 @@
-import { Menu, X } from "lucide-react"
+import { Menu, Moon, Sun, X } from "lucide-react"
 import { useEffect, useRef, useState, type KeyboardEvent } from "react"
 import { BrandLockup } from "./Brand"
 import { Button } from "./Button"
@@ -6,8 +6,18 @@ import { useLocale } from "../i18n/locale"
 
 const sectionIds = ["top", "about", "services", "work", "method", "contact"]
 
-export function Navbar() {
+function writeTheme(theme: "light" | "dark") {
+  document.documentElement.dataset.theme = theme
+  document.documentElement.style.colorScheme = theme
+  localStorage.setItem("nexcode-theme", theme)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4efe8" : "#121019")
+}
+
+export function Navbar({ markVisible = true }: { markVisible?: boolean }) {
   const { dict, locale, setLocale } = useLocale()
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  )
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState("top")
@@ -70,21 +80,21 @@ export function Navbar() {
   return (
     <>
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b transition-colors ${
+      className={`fixed inset-x-0 top-0 z-[60] border-b transition-colors ${
         scrolled || open ? "border-paper/10 bg-canvas/80 backdrop-blur-md" : "border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8">
-        <a href="#top" className="rounded-full" aria-label="NEXCODE">
-          <BrandLockup textClass="text-base sm:text-lg" />
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[4.5rem] lg:gap-4 lg:px-8">
+        <a href="#top" className="shrink-0 rounded-full" aria-label="NEXCODE">
+          <BrandLockup navMark hiddenMark={!markVisible} textClass="text-base sm:text-lg" />
         </a>
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="NEXCODE">
+        <nav className="hidden min-w-0 items-center gap-3 lg:flex xl:gap-5" aria-label="NEXCODE">
           {dict.nav.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               aria-current={active === item.id ? "true" : undefined}
-              className={`relative pb-1 text-sm ${active === item.id ? "text-paper" : "text-muted hover:text-paper"}`}
+              className={`relative whitespace-nowrap pb-1 text-[0.8125rem] xl:text-sm ${active === item.id ? "text-paper" : "text-muted hover:text-paper"}`}
             >
               {item.label}
               {active === item.id && (
@@ -93,22 +103,34 @@ export function Navbar() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            className="hidden h-10 min-w-10 rounded-full px-3 text-sm text-paper ring-1 ring-paper/20 xl:inline-flex xl:items-center xl:justify-center"
+            className="inline-flex size-10 items-center justify-center rounded-full text-paper ring-1 ring-paper/20"
+            aria-label={theme === "dark" ? dict.themeToLight : dict.themeToDark}
+            onClick={() => {
+              const next = theme === "dark" ? "light" : "dark"
+              writeTheme(next)
+              setTheme(next)
+            }}
+          >
+            {theme === "dark" ? <Sun aria-hidden="true" className="size-4" /> : <Moon aria-hidden="true" className="size-4" />}
+          </button>
+          <button
+            type="button"
+            className="hidden h-10 min-w-10 rounded-full px-3 text-sm text-paper ring-1 ring-paper/20 lg:inline-flex lg:items-center lg:justify-center"
             aria-label={dict.language}
             onClick={() => setLocale(locale === "ar" ? "en" : "ar")}
           >
             {locale === "ar" ? "EN" : "ع"}
           </button>
-          <div className="hidden xl:block">
-            <Button href="#contact">{dict.ctaStart}</Button>
+          <div className="hidden lg:block">
+            <Button href="#contact" size="sm">{dict.ctaStart}</Button>
           </div>
           <button
             ref={openRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-paper ring-1 ring-paper/20 xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-paper ring-1 ring-paper/20 lg:hidden"
             aria-label={dict.menuOpen}
             aria-expanded={open}
             onClick={() => setOpen(true)}
@@ -124,7 +146,7 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label={dict.menuOpen}
-          className="fixed inset-0 z-50 bg-canvas px-5 pt-5 xl:hidden"
+          className="fixed inset-0 z-[70] bg-canvas px-5 pt-5 lg:hidden"
           onKeyDown={onDialogKeyDown}
         >
           <div className="flex items-center justify-between">
@@ -152,6 +174,18 @@ export function Navbar() {
             ))}
           </nav>
           <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              aria-label={theme === "dark" ? dict.themeToLight : dict.themeToDark}
+              onClick={() => {
+                const next = theme === "dark" ? "light" : "dark"
+                writeTheme(next)
+                setTheme(next)
+              }}
+            >
+              {theme === "dark" ? dict.themeToLight : dict.themeToDark}
+            </button>
             <a className="btn btn-primary" href="#contact" onClick={closeMenu}>
               {dict.ctaStart}
             </a>

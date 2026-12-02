@@ -17,26 +17,26 @@ export function Hero({ live }: { live: boolean }) {
   }, { dependencies: [live, reduced] })
 
   return (
-    <section id="top" className="relative overflow-hidden px-5 pb-10 pt-24 sm:px-8 lg:min-h-[100svh] lg:px-12 lg:pb-16 lg:pt-28">
+    <section id="top" className="relative overflow-hidden px-5 pb-14 pt-24 sm:px-8 lg:flex lg:min-h-[100svh] lg:flex-col lg:px-10 lg:pb-10 lg:pt-24">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-y-0 start-0 w-px bg-gradient-to-b from-red via-orange to-amber opacity-80" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-[1440px] items-end gap-6 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-0">
-        <div ref={copy} className="relative z-10 max-w-xl pb-2 lg:pb-10">
-          <p className="wordmark text-sm text-amber sm:text-base" lang="en" dir="ltr">
+      <div className="relative mx-auto grid w-full max-w-[1200px] flex-1 items-center gap-8 lg:grid-cols-2 lg:gap-10">
+        <div ref={copy} className="relative z-10 min-w-0 max-w-xl">
+          <p className="wordmark text-sm text-amber" lang="en" dir="ltr">
             {dict.hero.support}
           </p>
-          <h1 className="mt-4 max-w-[12ch] text-[clamp(2.7rem,6.4vw,6.5rem)] font-semibold leading-[0.98] text-paper sm:max-w-[14ch]">
+          <h1 className="mt-3 text-balance text-[clamp(1.7rem,2.5vw,2.85rem)] font-semibold leading-[1.28] text-paper">
             {dict.hero.title}
           </h1>
-          <p className="mt-6 max-w-md text-base leading-8 text-muted sm:text-lg">{dict.hero.description}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-5 max-w-[46ch] text-base leading-7 text-muted">{dict.hero.description}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <Button href="#contact">{dict.ctaStart}</Button>
             <Button href="#services" variant="ghost">
               {dict.ctaExplore}
             </Button>
           </div>
         </div>
-        <div className={`relative z-0 lg:-mb-6 lg:translate-y-8 ${live ? "is-live" : ""}`}>
+        <div className={`relative z-0 min-w-0 ${live ? "is-live" : ""}`}>
           <HeroArchitecture play={live} />
         </div>
       </div>

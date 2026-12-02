@@ -28,8 +28,28 @@ function DesktopScene({ play }: { play: boolean }) {
 
   useGSAP(() => {
     if (!play || reduced) return
+    const orbit = scene.current?.querySelector(".arch-orbit")
+    if (!orbit) return
     gsap.from(".arch-line", { opacity: 0, duration: 0.45, stagger: 0.05, ease: "power2.out" })
     gsap.from(".arch-node", { opacity: 0, duration: 0.5, stagger: 0.07, delay: 0.12, ease: "power2.out" })
+    gsap.to(orbit, {
+      rotation: 360,
+      svgOrigin: `${core.x} ${core.y}`,
+      duration: 32,
+      repeat: -1,
+      ease: "none",
+    })
+    nodes.forEach((node) => {
+      const card = orbit.querySelector(`.arch-node[data-id="${node.id}"]`)
+      if (!card) return
+      gsap.to(card, {
+        rotation: -360,
+        svgOrigin: `${node.x} ${node.y}`,
+        duration: 32,
+        repeat: -1,
+        ease: "none",
+      })
+    })
   }, { scope: scene, dependencies: [play, reduced] })
 
   function onMove(event: PointerEvent<HTMLDivElement>) {
@@ -57,7 +77,7 @@ function DesktopScene({ play }: { play: boolean }) {
       }}
     >
       <div ref={tilt} className="w-full">
-        <svg viewBox="0 0 720 600" className="h-auto w-full" aria-hidden="true">
+        <svg viewBox="0 0 720 600" className="mx-auto h-auto w-full max-w-[34rem] lg:max-w-none" aria-hidden="true">
           <defs>
             <radialGradient id="hero-core" cx="40%" cy="38%" r="65%">
               <stop offset="0%" stopColor="#F9A226" />
@@ -70,38 +90,36 @@ function DesktopScene({ play }: { play: boolean }) {
               <stop offset="100%" stopColor="#F9A226" />
             </linearGradient>
           </defs>
-          {nodes.map((node) => (
-            <path
-              key={node.id}
-              className="arch-line flow"
-              d={`M${core.x} ${core.y} L${node.x} ${node.y}`}
-              fill="none"
-              stroke="url(#hero-wire)"
-              strokeWidth="1.25"
-            />
-          ))}
+          <g className="arch-orbit">
+            {nodes.map((node) => (
+              <path
+                key={node.id}
+                className="arch-line flow"
+                d={`M${core.x} ${core.y} L${node.x} ${node.y}`}
+                fill="none"
+                stroke="url(#hero-wire)"
+                strokeWidth="1.25"
+              />
+            ))}
+            {play && !reduced &&
+              nodes.map((node, index) => (
+                <circle key={`p-${node.id}`} r="3" fill="#F9A226">
+                  <animateMotion dur={`${2.8 + index * 0.28}s`} repeatCount="indefinite" path={`M${core.x},${core.y} L${node.x},${node.y}`} />
+                </circle>
+              ))}
+            {nodes.map((node) => (
+              <g key={node.id} className="arch-node" data-id={node.id}>
+                <rect x={node.x - 58} y={node.y - 16} width="116" height="32" rx="8" fill="var(--color-surface)" stroke="rgba(249,162,38,0.55)" />
+                <circle className="core-pulse" cx={node.x - 40} cy={node.y} r="3" fill="#F9A226" />
+                <text x={node.x + 6} y={node.y + 5} textAnchor="middle" fill="var(--color-paper)" fontFamily="Space Grotesk, sans-serif" fontSize="14" fontWeight="600">
+                  {node.id}
+                </text>
+              </g>
+            ))}
+          </g>
           <circle className="flow" cx={core.x} cy={core.y} r="86" fill="none" stroke="#F9A226" strokeOpacity="0.45" strokeWidth="1.25" />
           <circle className="flow" cx={core.x} cy={core.y} r="60" fill="none" stroke="#F26E2B" strokeOpacity="0.8" strokeWidth="1.4" style={{ animationDuration: "3.8s" }} />
           <circle className="core-pulse" cx={core.x} cy={core.y} r="34" fill="url(#hero-core)" />
-          {play && !reduced &&
-            nodes.map((node, index) => (
-              <circle key={`p-${node.id}`} r="3" fill="#F9A226">
-                <animateMotion dur={`${2.8 + index * 0.28}s`} repeatCount="indefinite" path={`M${core.x},${core.y} L${node.x},${node.y}`} />
-              </circle>
-            ))}
-          {nodes.map((node) => (
-            <g
-              key={node.id}
-              className="arch-node node-float"
-              style={{ ["--dur" as string]: node.dur, ["--delay" as string]: node.delay, transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <rect x={node.x - 58} y={node.y - 16} width="116" height="32" rx="8" fill="#211B2A" stroke="rgba(249,162,38,0.55)" />
-              <circle className="core-pulse" cx={node.x - 40} cy={node.y} r="3" fill="#F9A226" />
-              <text x={node.x + 6} y={node.y + 5} textAnchor="middle" fill="#FFF9F4" fontFamily="Space Grotesk, sans-serif" fontSize="14" fontWeight="600">
-                {node.id}
-              </text>
-            </g>
-          ))}
         </svg>
       </div>
     </div>

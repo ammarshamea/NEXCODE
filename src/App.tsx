@@ -44,7 +44,7 @@ function Page() {
         {dict.skip}
       </a>
       <div inert={introDone ? undefined : true}>
-        <Navbar />
+        <Navbar markVisible={introDone} />
         <main id="main">
           <Hero live={live} />
           <About />
