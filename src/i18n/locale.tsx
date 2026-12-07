@@ -22,7 +22,9 @@ const LocaleContext = createContext<LocaleValue | null>(null)
 
 function readLocale(): Locale {
   if (typeof window === "undefined") return "ar"
-  return window.localStorage.getItem("nexcode-locale") === "en" ? "en" : "ar"
+  const stored =
+    window.localStorage.getItem("premium-locale") ?? window.localStorage.getItem("nexcode-locale")
+  return stored === "en" ? "en" : "ar"
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
@@ -57,7 +59,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       dict,
       setLocale: (next) => {
         setLocaleState(next)
-        window.localStorage.setItem("nexcode-locale", next)
+        window.localStorage.setItem("premium-locale", next)
       },
     }),
     [locale, dir, dict],

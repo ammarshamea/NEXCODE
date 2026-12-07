@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 import { useGSAP } from "@gsap/react"
+import { site } from "../config/site"
 import { LogoMark } from "./LogoMark"
 import { gsap } from "../lib/gsap"
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion"
@@ -94,7 +95,7 @@ function IntroStage({ onReveal, onDone }: { onReveal: () => void; onDone: () => 
       className="fixed inset-0 z-[80] flex items-center justify-center"
       role="dialog"
       aria-modal="true"
-      aria-label={`NEXCODE. ${dict.intro.tagline}`}
+      aria-label={`${site.name}. ${dict.intro.tagline}`}
     >
       <div className="intro-scrim absolute inset-0 bg-canvas" />
       <div className="relative flex flex-col items-center">
@@ -102,7 +103,7 @@ function IntroStage({ onReveal, onDone }: { onReveal: () => void; onDone: () => 
           <LogoMark className="h-auto w-full" motion="still" />
         </div>
         <div className="intro-copy text-center">
-          <div className="intro-word wordmark mt-6 text-2xl text-paper sm:text-3xl">NEXCODE</div>
+          <div className="intro-word wordmark mt-6 text-2xl text-paper sm:text-3xl">{site.name}</div>
           <p className="intro-tag mt-2 text-sm text-muted" lang={locale}>
             {dict.intro.tagline}
           </p>

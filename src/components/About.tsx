@@ -1,3 +1,4 @@
+import { images } from "../config/images"
 import { Reveal } from "./Reveal"
 import { useLocale } from "../i18n/locale"
 
@@ -23,7 +24,7 @@ export function About() {
           <Reveal delay={0.08}>
             <figure className="media-frame">
               <img
-                src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80"
+                src={images.about}
                 alt={dict.about.imageAlt}
                 width={1200}
                 height={750}

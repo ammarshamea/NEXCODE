@@ -1,5 +1,6 @@
 import { Menu, Moon, Sun, X } from "lucide-react"
 import { useEffect, useRef, useState, type KeyboardEvent } from "react"
+import { site } from "../config/site"
 import { BrandLockup } from "./Brand"
 import { Button } from "./Button"
 import { useLocale } from "../i18n/locale"
@@ -9,7 +10,7 @@ const sectionIds = ["top", "about", "services", "work", "method", "contact"]
 function writeTheme(theme: "light" | "dark") {
   document.documentElement.dataset.theme = theme
   document.documentElement.style.colorScheme = theme
-  localStorage.setItem("nexcode-theme", theme)
+  localStorage.setItem("premium-theme", theme)
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4efe8" : "#121019")
 }
 
@@ -85,10 +86,10 @@ export function Navbar({ markVisible = true }: { markVisible?: boolean }) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[4.5rem] lg:gap-4 lg:px-8">
-        <a href="#top" className="shrink-0 rounded-full" aria-label="NEXCODE">
+        <a href="#top" className="shrink-0 rounded-full" aria-label={site.name}>
           <BrandLockup navMark hiddenMark={!markVisible} textClass="text-base sm:text-lg" />
         </a>
-        <nav className="hidden min-w-0 items-center gap-3 lg:flex xl:gap-5" aria-label="NEXCODE">
+        <nav className="hidden min-w-0 items-center gap-3 lg:flex xl:gap-5" aria-label={site.name}>
           {dict.nav.map((item) => (
             <a
               key={item.id}

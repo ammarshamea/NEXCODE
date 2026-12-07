@@ -134,6 +134,13 @@ html[data-theme="light"] .media-frame {
   object-fit: cover;
 }
 
+.media-frame--project img {
+  aspect-ratio: auto;
+  max-height: 22rem;
+  object-fit: contain;
+  background: var(--color-surface);
+}
+
 .grain {
   pointer-events: none;
   position: fixed;

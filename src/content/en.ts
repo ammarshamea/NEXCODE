@@ -2,9 +2,9 @@ import type { Dictionary } from "./types"
 
 export const en: Dictionary = {
   meta: {
-    title: "NEXCODE | Software Engineering and Enterprise Systems",
+    title: "Premium | Software Engineering and Enterprise Systems",
     description:
-      "NEXCODE is a software engineering company building ERP systems, web and mobile applications, AI integration, cybersecurity, and digital transformation for institutions.",
+      "Premium is a software engineering company building ERP systems, web and mobile applications, AI integration, cybersecurity, and digital transformation for institutions.",
     ogLocale: "en_US",
   },
   skip: "Skip to content",
@@ -27,12 +27,12 @@ export const en: Dictionary = {
     title: "We turn complex ideas into exceptional software systems.",
     support: "Engineering What Comes Next.",
     description:
-      "At NEXCODE, we design and build integrated software that joins precise engineering with current technology, so companies and institutions can run systems that are secure, intelligent, and ready to grow.",
+      "At Premium, we design and build integrated software that joins precise engineering with current technology, so companies and institutions can run systems that are secure, intelligent, and ready to grow.",
   },
   about: {
     title: "About",
     lead: "More than software development. We build the future of your business.",
-    body: "NEXCODE specializes in software solutions and digital systems for institutions, combining a close reading of market needs with engineering experience to build stable, scalable products. We automate operations, raise efficiency, connect systems, and develop the digital foundation of companies and institutions.",
+    body: "Premium specializes in software solutions and digital systems for institutions, combining a close reading of market needs with engineering experience to build stable, scalable products. We automate operations, raise efficiency, connect systems, and develop the digital foundation of companies and institutions.",
     visionTitle: "Vision",
     vision:
       "To be the trusted technology partner for institutions seeking a solid digital foundation and a sustainable technical transformation.",
@@ -98,7 +98,7 @@ export const en: Dictionary = {
   },
   projects: {
     title: "Selected work",
-    lead: "Four systems from the company's work. The photos are illustrative programming images, not screenshots of the systems.",
+    lead: "Four systems from the company's work, with photos from delivered apps and platforms.",
     mockLabel: "Illustrative photo",
     items: [
       {
@@ -168,7 +168,7 @@ export const en: Dictionary = {
     ],
   },
   why: {
-    title: "Why NEXCODE",
+    title: "Why Premium",
     items: [
       {
         title: "Expertise across sectors",
@@ -191,7 +191,7 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Your next project deserves exceptional engineering.",
-    body: "Whether you are planning a digital platform, an enterprise system, or the automation of your company's operations, NEXCODE helps turn that need into an integrated software solution.",
+    body: "Whether you are planning a digital platform, an enterprise system, or the automation of your company's operations, Premium helps turn that need into an integrated software solution.",
     direct: "Direct channels",
     email: "Email",
     phone: "Phone",
@@ -219,10 +219,10 @@ export const en: Dictionary = {
   },
   footer: {
     blurb:
-      "NEXCODE is a software engineering company building secure, scalable enterprise systems, from the idea through operation and support.",
+      "Premium is a software engineering company building secure, scalable enterprise systems, from the idea through operation and support.",
     navigate: "Sections",
     contact: "Contact",
-    rights: "© 2026 NEXCODE. All Rights Reserved.",
+    rights: "© 2026 Premium. All Rights Reserved.",
   },
   intro: { tagline: "Engineering What Comes Next." },
 }

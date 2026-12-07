@@ -71,7 +71,7 @@ export function Contact() {
           phone: values.phone.trim(),
           service: values.service,
           message: values.message.trim(),
-          _subject: "NEXCODE — project inquiry",
+          _subject: "Premium — project inquiry",
           _template: "table",
           _captcha: "false",
           _replyto: values.email.trim(),
