@@ -1,0 +1,66 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: nexcode-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_SITE_URL: https://premiumx.tech
+
+      - name: Upload and publish
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          : "${SSH_PRIVATE_KEY:?Set SSH_PRIVATE_KEY}"
+          : "${SSH_HOST:?Set SSH_HOST}"
+          : "${SSH_USER:?Set SSH_USER}"
+          : "${DEPLOY_PATH:?Set DEPLOY_PATH}"
+          PORT="${SSH_PORT:-22}"
+          case "$DEPLOY_PATH" in
+            /var/www/nexcode) ;;
+            *) echo "DEPLOY_PATH must be /var/www/nexcode"; exit 1 ;;
+          esac
+          test -d dist
+
+          key_file="$(mktemp)"
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > "$key_file"
+          chmod 600 "$key_file"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+          ssh -i "$key_file" -p "$PORT" -o StrictHostKeyChecking=yes \
+            "${SSH_USER}@${SSH_HOST}" "mkdir -p '$DEPLOY_PATH'"
+          rsync -rltz --delete \
+            -e "ssh -i $key_file -p $PORT -o StrictHostKeyChecking=yes" \
+            dist/ "${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/"
+          scp -i "$key_file" -P "$PORT" -o StrictHostKeyChecking=yes \
+            deploy/remote.sh "${SSH_USER}@${SSH_HOST}:/tmp/nexcode-remote.sh"
+          ssh -i "$key_file" -p "$PORT" -o StrictHostKeyChecking=yes \
+            "${SSH_USER}@${SSH_HOST}" "bash /tmp/nexcode-remote.sh"
