@@ -8,13 +8,13 @@ const phones = [
 
 export const site = {
   name: "Premium X",
-  email: "fares@premium-pos.com",
+  email: "premiumx@hoc.agency",
   phone: phones[0].tel,
   phoneDisplay: phones[0].display,
   phones,
   whatsapp: "https://wa.me/963959821743",
-  facebook: "https://www.facebook.com/premium",
-  instagram: "https://www.instagram.com/premium",
+  facebook: "https://www.facebook.com/share/1FecsoqgT9/",
+  instagram: "https://www.instagram.com/premiumlitepos?evlk=bXVkNzVyM3h6Ym13",
   location: {
     ar: "دمشق، سوريا",
     en: "Damascus, Syria",
@@ -24,7 +24,7 @@ export const site = {
     lng: 36.2916993,
     url: "https://www.google.com/maps/place/33.5188338,36.2916993",
   },
-  formEndpoint: endpoint || "https://formsubmit.co/ajax/fares@premium-pos.com",
+  formEndpoint: endpoint || "https://formsubmit.co/ajax/premiumx@hoc.agency",
   siteUrl: siteUrl || "",
   year: 2026,
 } as const
