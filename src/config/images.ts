@@ -1,18 +1,18 @@
 export const images = {
   navLogo: "/images/PRE-LOGO.svg",
-  about: "/images/about.jpg",
+  about: "/images/about.png",
   projects: {
     pos: "/images/premium-lite-pos.png",
-    menu: "/images/menu.jpg",
+    qr: "/images/premium-lite-qr.jpg",
     shop: "/images/obaid-ecommerce.png",
-    delivery: "/images/delivery.jpg",
+    erp: "/images/hoc-erp.jpg",
   },
 } as const
 
 export const imageWarmupList = [
   images.about,
   images.projects.pos,
-  images.projects.menu,
+  images.projects.qr,
   images.projects.shop,
-  images.projects.delivery,
+  images.projects.erp,
 ] as const

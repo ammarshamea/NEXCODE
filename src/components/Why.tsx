@@ -1,3 +1,4 @@
+import { OutlineDigits } from "./OutlineDigits"
 import { Reveal } from "./Reveal"
 import { useLocale } from "../i18n/locale"
 
@@ -12,7 +13,7 @@ export function Why() {
           {dict.why.items.map((item, index) => (
             <Reveal key={item.title}>
               <article className="h-full rounded-2xl bg-surface p-6 ring-1 ring-paper/10 sm:p-8">
-                <p className="wordmark text-sm text-amber">{String(index + 1).padStart(2, "0")}</p>
+                <OutlineDigits text={String(index + 1).padStart(2, "0")} />
                 <h3 className="mt-4 text-balance text-xl text-paper sm:text-2xl">{item.title}</h3>
                 <p className="mt-3 text-base leading-8 text-muted">{item.summary}</p>
               </article>

@@ -71,7 +71,7 @@ export function Contact() {
           phone: values.phone.trim(),
           service: values.service,
           message: values.message.trim(),
-          _subject: "Premium — project inquiry",
+          _subject: "Premium X — project inquiry",
           _template: "table",
           _captcha: "false",
           _replyto: values.email.trim(),

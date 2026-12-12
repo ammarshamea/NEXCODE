@@ -1,5 +1,6 @@
 import { useRef } from "react"
 import { useGSAP } from "@gsap/react"
+import { OutlineDigits } from "./OutlineDigits"
 import { gsap } from "../lib/gsap"
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion"
 import { useLocale } from "../i18n/locale"
@@ -88,7 +89,7 @@ export function Methodology() {
 function StepCopy({ index, title, summary }: { index: number; title: string; summary: string }) {
   return (
     <div className="min-w-0">
-      <p className="wordmark text-sm text-amber">{String(index + 1).padStart(2, "0")}</p>
+      <OutlineDigits text={String(index + 1).padStart(2, "0")} />
       <h3 className="mt-2 text-lg font-semibold leading-snug text-paper">{title}</h3>
       <p className="mt-2 text-sm leading-7 text-muted">{summary}</p>
     </div>

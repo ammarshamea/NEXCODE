@@ -1,4 +1,5 @@
 import { ProjectMock } from "./Mockups"
+import { OutlineDigits } from "./OutlineDigits"
 import { Reveal } from "./Reveal"
 import { useLocale } from "../i18n/locale"
 
@@ -17,7 +18,7 @@ export function Projects() {
             <article key={project.id} className="relative border-t border-paper/15 py-8 lg:py-12">
               <div className="relative grid items-center gap-8 lg:grid-cols-12">
                 <Reveal className={index % 2 === 1 ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-5"}>
-                  <p className="wordmark text-sm text-amber">{String(index + 1).padStart(2, "0")}</p>
+                  <OutlineDigits text={String(index + 1).padStart(2, "0")} />
                   <h3 className="mt-3 text-balance text-2xl text-paper sm:text-3xl" lang="en" dir="ltr">
                     {project.name}
                   </h3>

@@ -1,4 +1,5 @@
 import { images } from "../config/images"
+import { OutlineDigits } from "./OutlineDigits"
 import { Reveal } from "./Reveal"
 import { useLocale } from "../i18n/locale"
 
@@ -26,8 +27,8 @@ export function About() {
               <img
                 src={images.about}
                 alt={dict.about.imageAlt}
-                width={1200}
-                height={750}
+                width={1585}
+                height={992}
                 loading="lazy"
                 decoding="async"
               />
@@ -37,12 +38,12 @@ export function About() {
         <div className="engine-line is-live mt-12" aria-hidden="true" />
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           <Reveal>
-            <p className="wordmark text-sm text-amber">01</p>
+            <OutlineDigits text="01" />
             <h3 className="mt-3 text-2xl text-paper sm:text-3xl">{about.visionTitle}</h3>
             <p className="mt-4 max-w-md text-base leading-8 text-muted">{about.vision}</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="wordmark text-sm text-amber">02</p>
+            <OutlineDigits text="02" />
             <h3 className="mt-3 text-2xl text-paper sm:text-3xl">{about.missionTitle}</h3>
             <p className="mt-4 max-w-md text-base leading-8 text-muted">{about.mission}</p>
           </Reveal>

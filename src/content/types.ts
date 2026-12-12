@@ -7,7 +7,7 @@ export type ServiceItem = {
 }
 
 export type ProjectItem = {
-  id: "pos" | "menu" | "shop" | "delivery"
+  id: "pos" | "qr" | "shop" | "erp"
   name: string
   kind: string
   summary: string

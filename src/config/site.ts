@@ -2,7 +2,7 @@ const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim()
 const siteUrl = import.meta.env.VITE_SITE_URL?.trim().replace(/\/$/, "")
 
 export const site = {
-  name: "Premium",
+  name: "Premium X",
   email: "fares@premium-pos.com",
   phone: "+963959821743",
   phoneDisplay: "+963 959 821 743",

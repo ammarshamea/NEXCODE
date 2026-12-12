@@ -1,11 +1,11 @@
 import { useRef, useState } from "react"
 import { useGSAP } from "@gsap/react"
+import { FootprintMap } from "./FootprintMap"
+import { OutlineDigits } from "./OutlineDigits"
 import { Reveal } from "./Reveal"
 import { gsap } from "../lib/gsap"
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion"
 import { useLocale } from "../i18n/locale"
-
-const regionScale = ["text-2xl sm:text-3xl", "text-lg sm:text-xl", "text-xl sm:text-2xl", "text-lg sm:text-xl"]
 
 export function Achievements() {
   const { dict } = useLocale()
@@ -20,34 +20,26 @@ export function Achievements() {
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {dict.achievements.stats.map((stat) => (
             <div key={stat.label}>
-              <p className="wordmark text-4xl text-paper sm:text-5xl">
-                <CountUp value={stat.value} />
-                <span className="text-amber">+</span>
-              </p>
-              <p className="mt-3 max-w-xs text-base leading-7 text-muted">{stat.label}</p>
+              <OutlineStat value={stat.value} />
+              <p className="mt-4 max-w-xs text-base leading-7 text-muted">{stat.label}</p>
             </div>
           ))}
         </div>
-        <ul className="mt-16 flex flex-wrap items-end gap-x-10 gap-y-6">
-          {dict.achievements.regions.map((region, index) => (
-            <li key={region} className={`${regionScale[index] ?? "text-2xl"} font-semibold text-paper`}>
-              {region}
-            </li>
-          ))}
-        </ul>
+        <FootprintMap labels={dict.achievements.regions} />
       </div>
     </section>
   )
 }
 
-function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null)
+function OutlineStat({ value }: { value: number }) {
+  const ref = useRef<SVGSVGElement>(null)
   const reduced = usePrefersReducedMotion()
-  const [text, setText] = useState(reduced ? String(value) : "0")
+  const [shown, setShown] = useState(reduced ? String(value) : "0")
+  const text = `${shown}+`
 
   useGSAP(() => {
     if (reduced) {
-      setText(String(value))
+      setShown(String(value))
       return
     }
     const counter = { n: 0 }
@@ -56,9 +48,9 @@ function CountUp({ value }: { value: number }) {
       duration: 1.3,
       ease: "power2.out",
       scrollTrigger: { trigger: ref.current, start: "top 88%", once: true },
-      onUpdate: () => setText(String(Math.round(counter.n))),
+      onUpdate: () => setShown(String(Math.round(counter.n))),
     })
   }, { dependencies: [reduced, value] })
 
-  return <span ref={ref}>{text}</span>
+  return <OutlineDigits ref={ref} text={text} label={`${value}+`} className="stat-outline" />
 }

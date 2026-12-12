@@ -114,6 +114,26 @@ html[data-theme="light"] .media-frame {
   letter-spacing: -0.04em;
 }
 
+.outline-digits,
+.stat-outline {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.outline-digits {
+  height: 2.65rem;
+}
+
+.outline-digits-sm {
+  height: 1.7rem;
+}
+
+.stat-outline {
+  height: clamp(4.75rem, 9vw, 7rem);
+}
+
 .section-title {
   font-size: clamp(1.65rem, 2.1vw, 2.25rem);
   font-weight: 600;

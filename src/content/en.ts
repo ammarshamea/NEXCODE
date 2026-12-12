@@ -2,9 +2,9 @@ import type { Dictionary } from "./types"
 
 export const en: Dictionary = {
   meta: {
-    title: "Premium | Software Engineering and Enterprise Systems",
+    title: "Premium X | Software Engineering and Enterprise Systems",
     description:
-      "Premium is a software engineering company building ERP systems, web and mobile applications, AI integration, cybersecurity, and digital transformation for institutions.",
+      "Premium X is a software engineering company building ERP systems, web and mobile applications, AI integration, cybersecurity, and digital transformation for institutions.",
     ogLocale: "en_US",
   },
   skip: "Skip to content",
@@ -27,19 +27,19 @@ export const en: Dictionary = {
     title: "We turn complex ideas into exceptional software systems.",
     support: "Engineering What Comes Next.",
     description:
-      "At Premium, we design and build integrated software that joins precise engineering with current technology, so companies and institutions can run systems that are secure, intelligent, and ready to grow.",
+      "At Premium X, we design and build integrated software that joins precise engineering with current technology, so companies and institutions can run systems that are secure, intelligent, and ready to grow.",
   },
   about: {
     title: "About",
     lead: "More than software development. We build the future of your business.",
-    body: "Premium specializes in software solutions and digital systems for institutions, combining a close reading of market needs with engineering experience to build stable, scalable products. We automate operations, raise efficiency, connect systems, and develop the digital foundation of companies and institutions.",
+    body: "Premium X specializes in software solutions and digital systems for institutions, combining a close reading of market needs with engineering experience to build stable, scalable products. We automate operations, raise efficiency, connect systems, and develop the digital foundation of companies and institutions.",
     visionTitle: "Vision",
     vision:
       "To be the trusted technology partner for institutions seeking a solid digital foundation and a sustainable technical transformation.",
     missionTitle: "Mission",
     mission:
       "To deliver custom, secure software, and stay with clients from the first analysis through operation and ongoing support.",
-    imageAlt: "Programming code on a computer screen",
+    imageAlt: "Two people reviewing a system diagram, with the Premium X mark on the wall",
   },
   services: {
     title: "Services",
@@ -109,11 +109,11 @@ export const en: Dictionary = {
           "A point-of-sale and business system for restaurants and retail. It supports daily sales and operations, including multi-user and multi-branch environments.",
       },
       {
-        id: "menu",
-        name: "Contactless Digital Menu",
-        kind: "Digital menu and ordering",
+        id: "qr",
+        name: "Premium Lite QR",
+        kind: "Scan the product code",
         summary:
-          "A digital menu and ordering solution using a QR code, so people can browse products and send orders and questions.",
+          "Scan the QR code on a product from a phone and open its details immediately, without a manual search or typing the name.",
       },
       {
         id: "shop",
@@ -123,11 +123,11 @@ export const en: Dictionary = {
           "An e-commerce platform for the shopping journey, from product discovery through placing the order.",
       },
       {
-        id: "delivery",
-        name: "Food Delivery Management System",
-        kind: "Delivery operations",
+        id: "erp",
+        name: "HOC",
+        kind: "ERP system integration",
         summary:
-          "A system for delivery operations that connects restaurants and couriers and follows the order cycle.",
+          "A platform that connects invoices, customers, accounting, and projects in one system, and keeps the management screen and the phone in sync.",
       },
     ],
   },
@@ -139,7 +139,7 @@ export const en: Dictionary = {
       { value: 10, label: "Years of market-tested systems" },
       { value: 500, label: "Clients and partners" },
     ],
-    regions: ["GCC", "United States", "Pakistan and India", "Syria, Jordan, and Lebanon"],
+    regions: ["GCC", "United States", "Pakistan and India", "Syria, Jordan, and Lebanon", "Europe"],
   },
   method: {
     title: "Methodology",
@@ -168,7 +168,7 @@ export const en: Dictionary = {
     ],
   },
   why: {
-    title: "Why Premium",
+    title: "Why Premium X",
     items: [
       {
         title: "Expertise across sectors",
@@ -191,7 +191,7 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Your next project deserves exceptional engineering.",
-    body: "Whether you are planning a digital platform, an enterprise system, or the automation of your company's operations, Premium helps turn that need into an integrated software solution.",
+    body: "Whether you are planning a digital platform, an enterprise system, or the automation of your company's operations, Premium X helps turn that need into an integrated software solution.",
     direct: "Direct channels",
     email: "Email",
     phone: "Phone",
@@ -219,10 +219,10 @@ export const en: Dictionary = {
   },
   footer: {
     blurb:
-      "Premium is a software engineering company building secure, scalable enterprise systems, from the idea through operation and support.",
+      "Premium X is a software engineering company building secure, scalable enterprise systems, from the idea through operation and support.",
     navigate: "Sections",
     contact: "Contact",
-    rights: "© 2026 Premium. All Rights Reserved.",
+    rights: "© 2026 Premium X. All Rights Reserved.",
   },
   intro: { tagline: "Engineering What Comes Next." },
 }
