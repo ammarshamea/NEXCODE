@@ -13,8 +13,8 @@ export const site = {
   phoneDisplay: phones[0].display,
   phones,
   whatsapp: "https://wa.me/963959821743",
-  facebook: "https://www.facebook.com/share/1FecsoqgT9/",
-  instagram: "https://www.instagram.com/premiumlitepos?evlk=bXVkNzVyM3h6Ym13",
+  facebook: "https://www.facebook.com/premiumlitepos",
+  instagram: "https://www.instagram.com/premiumlitepos",
   location: {
     ar: "دمشق، سوريا",
     en: "Damascus, Syria",
