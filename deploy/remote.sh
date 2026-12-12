@@ -27,8 +27,27 @@ cat > "$tmp" << 'CADDY'
 premiumx.tech, www.premiumx.tech {
 	root * /var/www/nexcode
 	encode gzip zstd
-	try_files {path} /index.html
-	file_server
+
+	handle /images/* {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle /assets/* {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle /logo.svg {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
 }
 CADDY
 as_root cp "$tmp" /etc/caddy/Caddyfile
