@@ -68,6 +68,7 @@ export type Dictionary = {
     phone: string
     whatsapp: string
     location: string
+    openMap: string
     name: string
     company: string
     emailField: string

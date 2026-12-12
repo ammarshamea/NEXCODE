@@ -1,4 +1,4 @@
-import { FormEvent, useId, useState } from "react"
+import { FormEvent, ReactNode, useId, useState } from "react"
 import { Magnetic } from "./Magnetic"
 import { SocialLinks } from "./SocialLinks"
 import { site } from "../config/site"
@@ -93,37 +93,63 @@ export function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-24 px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-      <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <div>
-          <h2 className="section-title text-paper">{copy.title}</h2>
-          <p className="mt-5 max-w-xl text-base leading-8 text-muted">{copy.body}</p>
-          <div className="mt-8 rounded-2xl bg-surface p-5 ring-1 ring-paper/10 sm:p-6">
-            <h3 className="text-lg text-paper">{copy.direct}</h3>
-            <dl className="mt-4 divide-y divide-paper/10">
-              <div className="py-3">
-                <dt className="text-sm text-muted">{copy.email}</dt>
-                <dd className="mt-1">
-                  <a className="break-all text-paper hover:text-amber" href={`mailto:${site.email}`}>
-                    {site.email}
+      <div className="mx-auto max-w-[1180px]">
+        <h2 className="section-title max-w-2xl text-paper">{copy.title}</h2>
+        <p className="mt-5 max-w-2xl text-base leading-8 text-muted">{copy.body}</p>
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+          <div className="grid gap-4">
+            <div className="overflow-hidden rounded-[1.6rem] bg-surface ring-1 ring-paper/10">
+              <iframe
+                title={copy.openMap}
+                src={`https://maps.google.com/maps?q=${site.map.lat},${site.map.lng}&hl=${locale}&z=16&output=embed`}
+                className="h-72 w-full border-0 sm:h-80"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="flex flex-col gap-3 border-t border-paper/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm text-muted">{copy.location}</p>
+                  <a className="mt-1 inline-block text-paper hover:text-amber" href={site.map.url} target="_blank" rel="noreferrer">
+                    {site.location[locale]}
                   </a>
-                </dd>
+                </div>
+                <a className="text-sm font-medium text-amber hover:text-paper" href={site.map.url} target="_blank" rel="noreferrer">
+                  {copy.openMap}
+                </a>
               </div>
-              <div className="py-3">
-                <dt className="text-sm text-muted">{copy.phone}</dt>
-                <dd className="mt-1">
-                  <a className="text-paper hover:text-amber" href={`tel:${site.phone}`}>
-                    <span dir="ltr">{site.phoneDisplay}</span>
-                  </a>
-                </dd>
+            </div>
+            <div className="rounded-[1.6rem] bg-surface p-5 ring-1 ring-paper/10 sm:p-6">
+              <h3 className="text-lg text-paper">{copy.direct}</h3>
+              <div className="mt-4 grid gap-3">
+                <a className="group flex items-center gap-3 rounded-xl" href={`mailto:${site.email}`}>
+                  <ChannelMark>
+                    <MailIcon />
+                  </ChannelMark>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-muted">{copy.email}</span>
+                    <span className="mt-0.5 block break-all text-paper group-hover:text-amber">{site.email}</span>
+                  </span>
+                </a>
+                <div className="flex items-start gap-3">
+                  <ChannelMark>
+                    <PhoneIcon />
+                  </ChannelMark>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-muted">{copy.phone}</span>
+                    <span className="mt-0.5 grid gap-1">
+                      {site.phones.map((item) => (
+                        <a key={item.tel} className="block text-paper hover:text-amber" href={`tel:${item.tel}`}>
+                          <span dir="ltr">{item.display}</span>
+                        </a>
+                      ))}
+                    </span>
+                  </span>
+                </div>
               </div>
-              <div className="py-3">
-                <dt className="text-sm text-muted">{copy.location}</dt>
-                <dd className="mt-1 text-paper">{site.location[locale]}</dd>
-              </div>
-            </dl>
-            <SocialLinks className="mt-5" />
+              <SocialLinks className="mt-5" />
+            </div>
           </div>
-        </div>
         <form className="rounded-[1.6rem] bg-surface p-5 ring-1 ring-paper/10 sm:p-7" onSubmit={onSubmit} noValidate>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id={`${baseId}-name`} label={copy.name} value={values.name} error={errors.name} autoComplete="name" onChange={(value) => update("name", value)} />
@@ -202,8 +228,40 @@ export function Contact() {
             </p>
           )}
         </form>
+        </div>
       </div>
     </section>
+  )
+}
+
+function ChannelMark({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-amber ring-1 ring-paper/20">
+      {children}
+    </span>
+  )
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+        d="M8.2 3.8h2.2l1.2 3-1.6 1.1a12 12 0 0 0 5.1 5.1l1.1-1.6 3 1.2v2.2c0 .8-.6 1.5-1.4 1.6A14.2 14.2 0 0 1 6.6 5.2c.1-.8.8-1.4 1.6-1.4z"
+      />
+    </svg>
   )
 }
 

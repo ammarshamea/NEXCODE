@@ -35,12 +35,18 @@ export function Footer() {
                 {site.email}
               </a>
             </li>
+            {site.phones.map((item) => (
+              <li key={item.tel}>
+                <a className="text-muted hover:text-paper" href={`tel:${item.tel}`}>
+                  <span dir="ltr">{item.display}</span>
+                </a>
+              </li>
+            ))}
             <li>
-              <a className="text-muted hover:text-paper" href={`tel:${site.phone}`}>
-                <span dir="ltr">{site.phoneDisplay}</span>
+              <a className="text-muted hover:text-paper" href={site.map.url} target="_blank" rel="noreferrer">
+                {site.location[locale]}
               </a>
             </li>
-            <li className="text-muted">{site.location[locale]}</li>
           </ul>
           <SocialLinks className="mt-5" />
         </div>

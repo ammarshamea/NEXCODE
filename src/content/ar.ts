@@ -196,6 +196,7 @@ export const ar: Dictionary = {
     phone: "الهاتف",
     whatsapp: "واتساب",
     location: "الموقع",
+    openMap: "عرض الموقع على الخريطة",
     name: "الاسم",
     company: "اسم الشركة",
     emailField: "البريد الإلكتروني",

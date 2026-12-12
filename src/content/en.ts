@@ -197,6 +197,7 @@ export const en: Dictionary = {
     phone: "Phone",
     whatsapp: "WhatsApp",
     location: "Location",
+    openMap: "View the location on the map",
     name: "Name",
     company: "Company",
     emailField: "Email",
